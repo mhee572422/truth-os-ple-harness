@@ -1,0 +1,28 @@
+schema_version: 1
+name: truth-os-ple-harness
+version: 0.1.0
+license: Apache-2.0
+author: Nuttanan Foopun
+organization: Bare Truth Logic Co., Ltd.
+canonical_hub: https://btru-logic.earth/benchmarks/data-schema-audit-traceability/
+
+model_api:
+  provider: google-cloud
+  # Replace with one of the competition-supported google-cloud/ model IDs for Stage 2
+  model: google-cloud/<select-supported-model-id>
+
+harness:
+  entrypoint: serve.py
+  callable: solve
+  deterministic_control_plane: true
+  audit_fields:
+    - correlation_id
+    - envelope_sha256
+    - epistemic_status
+
+artifacts:
+  dir: artifacts
+  max_size_mib: 512
+  max_files: 10000
+  allow_symlinks: false
+  allow_git_lfs: false
